@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLUTA, six closed Herculaneum scrolls to the same scale</title>
+<meta name="description" content="Six closed Herculaneum scrolls laid flat by computer, one strip under the other, all to the same scale. A first pass, not finished: turns still jump in places and there are holes.">
+<meta property="og:title" content="VOLUTA, six closed Herculaneum scrolls to the same scale">
+<meta property="og:description" content="541 turns of six closed scrolls, laid flat by computer. The longest strip has 13.1 m, the shortest 1.8 m. A first pass, not finished.">
+<meta property="og:image" content="https://andreashad04.github.io/voluta/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://andreashad04.github.io/voluta/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23c9b48a' stroke-width='5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c9b48a'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #110f0d;
+  --fg: #ece6da;
+  --dim: #a59d8e;
+  --line: #3a352c;
+  --blue: #6fb1e6;
+  --left: 18px;
+  --right: 64px;
+  --k: calc((100vw - var(--left) - var(--right)) / 13.13722);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a {
+  color: var(--blue);
+}
+:focus-visible {
+  outline: 2px solid #c9b48a;
+  outline-offset: 2px;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #14120f;
+  border-bottom: 1px solid var(--line);
+}
+#top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 9px var(--left) 7px;
+}
+h1 {
+  font: 600 21px/1.2 Georgia, "Times New Roman", serif;
+  margin: 0;
+}
+#top p {
+  flex: 1 1 300px;
+  min-width: 0;
+  margin: 0;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.35;
+}
+#tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+}
+#tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#tools input {
+  width: 190px;
+  margin: 0;
+  accent-color: var(--fg);
+}
+button, .who nav a, #top > a {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 3px 11px;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button:hover, .who nav a:hover, #top > a:hover {
+  border-color: var(--dim);
+}
+#ruler {
+  display: block;
+  width: 100%;
+  height: 28px;
+}
+#lanes {
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x pan-y;
+  padding: 4px 0 10px;
+}
+#lanes.drag, #lanes.drag a {
+  cursor: grabbing;
+}
+#track {
+  width: calc(13.13722 * var(--k) + var(--left) + var(--right));
+}
+.lane {
+  margin: 14px 0 20px;
+}
+.who {
+  position: sticky;
+  left: 0;
+  width: var(--view, 100vw);
+  padding: 0 var(--left);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+.who h2 {
+  font: 600 17px/1.3 Georgia, "Times New Roman", serif;
+  margin: 0;
+}
+.who h2 small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.who p {
+  flex: 1 1 320px;
+  min-width: 0;
+  margin: 0;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.who nav {
+  display: flex;
+  gap: 6px;
+}
+.who nav a {
+  font-size: 13px;
+  padding: 1px 9px;
+}
+.strip {
+  position: relative;
+  display: block;
+  width: calc(var(--m) * var(--k));
+  height: calc(var(--t) * var(--k));
+  margin: 6px 0 0 var(--left);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.strip img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.strip::after {
+  content: "";
+  position: absolute;
+  inset: -5px 0 -12px;
+}
+.strip span {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: var(--fg);
+  font-size: 13px;
+  line-height: 1;
+}
+#words {
+  border-top: 1px solid var(--line);
+  padding: 20px var(--left) 34px;
+}
+#words h2 {
+  font: 600 18px/1.3 Georgia, "Times New Roman", serif;
+  margin: 20px 0 3px;
+}
+#words p {
+  max-width: 760px;
+  margin: 0 0 6px;
+}
+#say {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 34px;
+}
+#say h2 {
+  margin-top: 0;
+}
+.one {
+  white-space: nowrap;
+}
+#words p.small {
+  color: var(--dim);
+  font-size: 13px;
+}
+#table {
+  overflow-x: auto;
+  margin: 6px 0 10px;
+}
+table {
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  padding: 6px 14px 6px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  color: var(--dim);
+  font-weight: 400;
+  font-size: 13px;
+  vertical-align: bottom;
+}
+tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+}
+td.no {
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  :root {
+    --left: 12px;
+    --right: 50px;
+  }
+  #say {
+    display: block;
+  }
+  #say h2 {
+    margin-top: 16px;
+  }
+  table {
+    font-size: 13px;
+  }
+  thead th {
+    font-size: 12px;
+  }
+  th, td {
+    padding-right: 11px;
+  }
+  #top {
+    padding-top: 7px;
+  }
+  #top p {
+    order: 5;
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+  #tools {
+    flex: 1;
+    justify-content: flex-end;
+    font-size: 13px;
+  }
+  #tools label {
+    flex: 1;
+    max-width: 260px;
+  }
+  #tools input {
+    flex: 1;
+    width: 60px;
+    min-width: 0;
+  }
+  button, #top > a {
+    font-size: 13px;
+    padding: 3px 8px;
+  }
+  .lane {
+    margin: 11px 0 15px;
+  }
+  .who h2 {
+    flex: 1;
+  }
+  .who p {
+    order: 5;
+    flex-basis: 100%;
+    font-size: 13px;
+  }
+  .strip span {
+    left: calc(100% + 6px);
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  #top > a {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div id="top">
+    <h1>VOLUTA</h1>
+    <p>Six closed Herculaneum scrolls, unrolled by computer, to the same scale. A first pass, not finished.</p>
+    <form id="tools" autocomplete="off">
+      <label title="Pinch or ctrl and the wheel work too">Zoom <input id="zoom" type="range" min="0" max="1000" value="0" step="1"></label>
+      <button type="button" id="whole" title="Back to the whole length of the longest strip">Whole length</button>
+    </form>
+    <a href="https://github.com/AndreasHad04/voluta">GitHub</a>
+  </div>
+  <canvas id="ruler" role="img" aria-label="Ruler in metres"></canvas>
+</header>
+<div id="lanes" tabindex="0" role="region" aria-label="The six strips, scroll sideways">
+  <div id="track">
+    <section class="lane" style="--m:13.13722;--t:0.20302">
+      <div class="who">
+        <h2>Paris 4 <small>Scroll 1</small></h2>
+        <p>133 turns, 13.1 m with its gaps, 80% of the papyrus has a turn, about one fault every 5 cm of line</p>
+        <nav aria-label="Paris 4"><a href="https://andreashad04.github.io/voluta-paris4/">Strip</a><a href="https://andreashad04.github.io/voluta-paris4/unroll/">Unroll</a><a href="https://github.com/AndreasHad04/voluta-paris4">Meshes</a></nav>
+      </div>
+      <a class="strip" data-k="paris4" href="https://andreashad04.github.io/voluta-paris4/" draggable="false"><img src="strips/paris4-small.webp" width="4926" height="76" alt="The strip of Paris 4, 13.1 m long" draggable="false"><span>13.1 m</span></a>
+    </section>
+    <section class="lane" style="--m:9.62002;--t:0.20286">
+      <div class="who">
+        <h2>PHerc. 139</h2>
+        <p>118 turns, 9.6 m with its gaps, 85% of the papyrus has a turn, about one fault every 6 cm of line</p>
+        <nav aria-label="PHerc. 139"><a href="https://andreashad04.github.io/pherc139/">Strip</a><a href="https://andreashad04.github.io/pherc139/unroll/">Unroll</a><a href="https://github.com/AndreasHad04/pherc139-unrolled">Meshes</a></nav>
+      </div>
+      <a class="strip" data-k="pherc139" href="https://andreashad04.github.io/pherc139/" draggable="false"><img src="strips/pherc139-small.webp" width="3608" height="76" alt="The strip of PHerc. 139, 9.6 m long" draggable="false"><span>9.6 m</span></a>
+    </section>
+    <section class="lane" style="--m:8.54147;--t:0.0978">
+      <div class="who">
+        <h2>PHerc. 842</h2>
+        <p>105 turns, 8.5 m with its gaps, 70% of the papyrus has a turn, about one fault every 3 cm of line</p>
+        <nav aria-label="PHerc. 842"><a href="https://andreashad04.github.io/voluta-pherc0842/">Strip</a><a href="https://andreashad04.github.io/voluta-pherc0842/unroll/">Unroll</a><a href="https://github.com/AndreasHad04/voluta-pherc0842">Meshes</a></nav>
+      </div>
+      <a class="strip" data-k="pherc842" href="https://andreashad04.github.io/voluta-pherc0842/" draggable="false"><img src="strips/pherc842-small.webp" width="3203" height="37" alt="The strip of PHerc. 842, 8.5 m long" draggable="false"><span>8.5 m</span></a>
+    </section>
+    <section class="lane" style="--m:4.39236;--t:0.15599">
+      <div class="who">
+        <h2>PHerc. 1451</h2>
+        <p>82 turns, 4.4 m with its gaps, 87% of the papyrus has a turn, about one fault every 3 cm of line</p>
+        <nav aria-label="PHerc. 1451"><a href="https://andreashad04.github.io/voluta-pherc1451/">Strip</a><a href="https://andreashad04.github.io/voluta-pherc1451/unroll/">Unroll</a><a href="https://github.com/AndreasHad04/voluta-pherc1451">Meshes</a></nav>
+      </div>
+      <a class="strip" data-k="pherc1451" href="https://andreashad04.github.io/voluta-pherc1451/" draggable="false"><img src="strips/pherc1451-small.webp" width="1647" height="58" alt="The strip of PHerc. 1451, 4.4 m long" draggable="false"><span>4.4 m</span></a>
+    </section>
+    <section class="lane" style="--m:2.49043;--t:0.08871">
+      <div class="who">
+        <h2>PHerc. 332 <small>Scroll 3</small></h2>
+        <p>62 turns, 2.5 m with its gaps, 85% of the papyrus has a turn, about one fault every 2 cm of line</p>
+        <nav aria-label="PHerc. 332"><a href="https://andreashad04.github.io/voluta-pherc0332/">Strip</a><a href="https://andreashad04.github.io/voluta-pherc0332/unroll/">Unroll</a><a href="https://github.com/AndreasHad04/voluta-pherc0332">Meshes</a></nav>
+      </div>
+      <a class="strip" data-k="pherc332" href="https://andreashad04.github.io/voluta-pherc0332/" draggable="false"><img src="strips/pherc332-small.webp" width="934" height="33" alt="The strip of PHerc. 332, 2.5 m long" draggable="false"><span>2.5 m</span></a>
+    </section>
+    <section class="lane" style="--m:1.81376;--t:0.10437">
+      <div class="who">
+        <h2>PHerc. 1667 <small>Scroll 4</small></h2>
+        <p>41 turns, 1.8 m with its gaps, 74% of the papyrus has a turn, about one fault every 3 cm of line</p>
+        <nav aria-label="PHerc. 1667"><a href="https://andreashad04.github.io/voluta-pherc1667/">Strip</a><a href="https://andreashad04.github.io/voluta-pherc1667/unroll/">Unroll</a><a href="https://github.com/AndreasHad04/voluta-pherc1667">Meshes</a></nav>
+      </div>
+      <a class="strip" data-k="pherc1667" href="https://andreashad04.github.io/voluta-pherc1667/" draggable="false"><img src="strips/pherc1667-small.webp" width="680" height="39" alt="The strip of PHerc. 1667, 1.8 m long" draggable="false"><span>1.8 m</span></a>
+    </section>
+  </div>
+</div>
+<section id="words">
+  <p class="small">Zoom with the slider, by pinching or with ctrl and the wheel. A click on a strip opens its own page, there you get down to the fibres.</p>
+  <div id="say">
+  <div>
+  <h2>What this is</h2>
+  <p>These six papyrus scrolls are still rolled up. My program counts their turns in the public <span class="one">X-ray</span> scans and lays each turn flat, one beside the other, with the outer end on the left. The dark strokes are what an ink model sees, not a reading.</p>
+  </div>
+  <div>
+  <h2>Where it's wrong</h2>
+  <p>It's a first pass. In places a turn jumps to the sheet next to it or cuts a fold short, and there are holes where the papyrus is torn or pressed together. So look at the scan before you build on a spot.</p>
+  </div>
+  <div>
+  <h2>How to tell me</h2>
+  <p>Click on the place on its strip page and you get the coordinates in the scan. Then open an issue with them in the repository of that scroll, the button Meshes leads there.</p>
+  </div>
+  </div>
+  <h2>The numbers</h2>
+  <div id="table">
+    <table>
+      <thead><tr><th scope="col">Scroll</th><th scope="col">Turns</th><th scope="col">Strip with gaps</th><th scope="col">Without gaps</th><th scope="col">Height</th><th scope="col">Area by grid points</th><th scope="col">By full squares</th><th scope="col">Papyrus with a turn</th><th scope="col">Faults found</th><th scope="col">My estimate</th><th scope="col">Second layers</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Paris 4</th><td class="no">133</td><td class="no">13.1 m</td><td class="no">12.0 m</td><td class="no">17.8 cm</td><td class="no">17,925 cm²</td><td class="no">17,494 cm²</td><td class="no">80%</td><td class="no">7 on 38 cm</td><td class="no">one every 5 cm (3 to 14)</td><td class="no">264</td></tr>
+      <tr><th scope="row">PHerc. 139</th><td class="no">118</td><td class="no">9.6 m</td><td class="no">7.8 m</td><td class="no">17.9 cm</td><td class="no">11,853 cm²</td><td class="no">11,611 cm²</td><td class="no">85%</td><td class="no">28 on 313 cm</td><td class="no">55 (30 to 110)</td><td class="no">209</td></tr>
+      <tr><th scope="row">PHerc. 842</th><td class="no">105</td><td class="no">8.5 m</td><td class="no">7.4 m</td><td class="no">8.2 cm</td><td class="no">4,907 cm²</td><td class="no">4,682 cm²</td><td class="no">70%</td><td class="no">47 on 240 cm</td><td class="no">75 (50 to 150)</td><td class="no">190</td></tr>
+      <tr><th scope="row">PHerc. 1451</th><td class="no">82</td><td class="no">4.4 m</td><td class="no">4.1 m</td><td class="no">13.8 cm</td><td class="no">4,543 cm²</td><td class="no">4,412 cm²</td><td class="no">87%</td><td class="no">33 on 285 cm</td><td class="no">90 (50 to 230)</td><td class="no">114</td></tr>
+      <tr><th scope="row">PHerc. 332</th><td class="no">62</td><td class="no">2.5 m</td><td class="no">2.4 m</td><td class="no">7.4 cm</td><td class="no">1,594 cm²</td><td class="no">1,539 cm²</td><td class="no">85%</td><td class="no">57 on 252 cm</td><td class="no">110 (80 to 240)</td><td class="no">85</td></tr>
+      <tr><th scope="row">PHerc. 1667</th><td class="no">41</td><td class="no">1.8 m</td><td class="no">1.6 m</td><td class="no">8.4 cm</td><td class="no">1,027 cm²</td><td class="no">982 cm²</td><td class="no">74%</td><td class="no">36 on 168 cm</td><td class="no">50, maybe up to 100</td><td class="no">52</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">The strips above have the gaps between torn turns in them, about as wide as in the scan. The second length is the turns side by side without these gaps. Area is counted with every grid point as a small square, and again with only the squares that have all four corners. Papyrus has a turn when one lies within 77 µm (75 for PHerc. 139).</p>
+  <p class="small">A fault is a place where a turn jumps to another sheet or cuts a fold short. They were counted in 20 random windows of 5 x 5 mm, every line checked twice, and my estimate adds the ones that were missed. For Paris 4 it was 40 random pieces of 1 cm, checked once, 7 more places there can't be decided, and the estimate is only the margin of this small count. So don't compare its faults with the others.</p>
+  <p class="small">Scans by the Vesuvius Challenge, winding model v3 by Sean Johnson and the team, ink model by Priyank Aranke (Studio), for Paris 4 the ink volume of the Vesuvius Challenge. Scripts are MIT, everything else is <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> like the scans it comes from. More about how it's made is <a href="https://github.com/AndreasHad04/voluta">on GitHub</a>.</p>
+</section>
+<script type="application/json" id="strips">{"paris4":{"m":13.13722,"w":19706,"f":[[0,4096],[4096,4096],[8192,4096],[12288,4096],[16384,3322]],"t":[[144,0,123],[143,117,129],[142,268,130],[141,420,131],[140,572,131],[139,696,131],[138,822,131],[137,944,134],[136,1070,129],[135,1193,128],[134,1316,129],[133,1441,130],[132,1565,132],[131,1690,135],[130,1801,150],[129,1947,155],[128,2097,157],[127,2248,159],[126,2402,159],[125,2554,160],[124,2708,159],[123,2857,163],[122,3009,163],[121,3161,164],[120,3313,165],[119,3463,167],[118,3616,169],[117,3771,167],[116,3922,169],[115,4079,166],[114,4236,165],[113,4389,166],[112,4544,165],[111,4699,165],[110,4852,165],[109,5004,165],[108,5157,163],[107,5308,163],[106,5458,162],[105,5606,163],[104,5756,161],[103,5906,159],[102,6053,158],[101,6197,159],[100,6339,157],[99,6483,154],[98,6620,157],[97,6761,153],[96,6898,150],[95,7032,152],[94,7166,150],[93,7301,147],[92,7432,145],[91,7560,144],[90,7688,141],[89,7814,141],[88,7941,137],[87,8063,137],[86,8187,133],[85,8307,130],[84,8425,129],[83,8541,127],[82,8655,124],[81,8768,123],[80,8880,121],[79,8990,121],[78,9095,121],[77,9205,116],[76,9309,115],[75,9410,115],[74,9512,113],[73,9612,114],[72,9713,109],[71,9811,109],[70,9905,109],[69,10000,107],[68,10095,103],[67,10186,104],[66,10277,102],[65,10368,102],[64,10456,100],[63,10544,97],[62,10629,97],[61,10714,95],[60,10797,93],[59,10879,91],[58,10959,90],[57,11036,90],[56,11115,86],[55,11188,86],[54,11264,82],[53,11336,81],[52,11407,80],[51,11478,80],[50,11546,77],[49,11614,76],[48,11677,76],[47,11745,72],[46,11805,74],[45,11872,67],[44,11932,66],[43,11991,64],[42,12047,63],[41,12103,60],[40,12157,59],[39,12209,58],[38,12259,59],[37,12303,63],[36,12358,55],[35,12406,52],[34,12452,51],[33,12496,49],[32,12539,48],[31,12581,45],[30,12620,45],[29,12658,43],[28,12696,41],[27,12732,40],[26,12766,38],[25,12799,37],[24,12831,35],[23,12862,34],[22,12890,33],[21,12918,31],[20,12943,30],[19,12968,28],[18,12991,27],[17,13013,27],[16,13035,25],[15,13055,25],[14,13074,25],[13,13093,22],[12,13110,24]]},"pherc139":{"m":9.62002,"w":14430,"f":[[0,4096],[4096,4096],[8192,4096],[12288,2142]],"t":[[118,3,40],[117,36,43],[116,69,54],[115,112,96],[114,202,96],[113,291,96],[112,381,102],[111,429,143],[110,518,145],[109,610,145],[108,704,146],[107,802,147],[106,918,146],[105,1055,149],[104,1193,149],[103,1329,145],[102,1465,144],[101,1600,148],[100,1736,148],[99,1868,148],[98,2000,148],[97,2133,147],[96,2264,148],[95,2395,149],[94,2526,148],[93,2657,148],[92,2788,146],[91,2916,145],[90,3043,145],[89,3171,146],[88,3298,145],[87,3423,145],[86,3547,142],[85,3670,143],[84,3792,139],[83,3910,142],[82,4028,140],[81,4145,142],[80,4264,140],[79,4380,140],[78,4495,135],[77,4609,137],[76,4722,136],[75,4833,135],[74,4944,131],[73,5054,131],[72,5160,130],[71,5268,128],[70,5374,126],[69,5478,124],[68,5580,123],[67,5682,120],[66,5781,119],[65,5880,117],[64,5976,116],[63,6072,114],[62,6167,112],[61,6261,111],[60,6356,107],[59,6447,106],[58,6535,106],[57,6623,105],[56,6710,104],[55,6797,103],[54,6881,102],[53,6966,99],[52,7048,98],[51,7129,97],[50,7210,96],[49,7289,96],[48,7368,94],[47,7444,93],[46,7521,92],[45,7597,89],[44,7669,89],[43,7742,88],[42,7812,88],[41,7882,86],[40,7952,84],[39,8019,83],[38,8085,80],[37,8149,80],[36,8212,78],[35,8275,75],[34,8336,75],[33,8396,74],[32,8455,73],[31,8513,72],[30,8570,71],[29,8627,69],[28,8682,68],[27,8736,65],[26,8787,65],[25,8840,63],[24,8890,61],[23,8938,59],[22,8984,58],[21,9028,58],[20,9073,57],[19,9115,55],[18,9157,53],[17,9198,52],[16,9237,51],[15,9274,48],[14,9310,46],[13,9344,43],[12,9376,39],[11,9406,36],[10,9432,33],[9,9458,30],[8,9481,27],[7,9500,27],[6,9521,24],[5,9538,24],[4,9555,22],[3,9570,22],[2,9583,25],[1,9600,18]]},"pherc842":{"m":8.54147,"w":12812,"f":[[0,4096],[4096,4096],[8192,4096],[12288,524]],"t":[[149,2,72],[148,31,108],[147,63,124],[146,177,136],[145,298,139],[144,430,137],[143,559,142],[142,689,136],[141,811,138],[140,939,135],[139,1059,138],[138,1186,139],[137,1312,138],[136,1440,137],[135,1569,135],[134,1697,131],[133,1820,131],[132,1943,128],[131,2058,130],[130,2181,126],[129,2302,123],[128,2418,123],[127,2536,123],[126,2652,121],[125,2769,120],[124,2881,120],[123,2998,117],[122,3108,118],[121,3219,123],[120,3328,123],[119,3436,123],[118,3544,122],[117,3654,116],[116,3763,116],[115,3860,125],[114,3975,116],[113,4081,117],[112,4183,116],[111,4280,117],[110,4380,116],[109,4479,120],[108,4584,119],[107,4684,114],[106,4783,115],[105,4882,114],[104,4986,115],[103,5086,112],[102,5185,112],[101,5283,108],[100,5379,104],[99,5474,107],[98,5568,106],[97,5662,106],[96,5756,104],[95,5849,102],[94,5942,99],[93,6033,101],[92,6125,100],[91,6216,96],[90,6305,98],[89,6397,98],[88,6486,95],[87,6574,95],[86,6662,102],[85,6744,97],[84,6828,95],[83,6913,97],[82,6978,91],[81,7051,85],[80,7113,94],[79,7184,92],[78,7260,84],[77,7320,90],[76,7383,86],[75,7452,85],[74,7521,83],[73,7582,77],[72,7638,76],[71,7693,76],[70,7756,61],[69,7804,60],[68,7844,64],[67,7890,62],[66,7940,52],[65,7983,48],[64,8011,57],[63,8051,55],[62,8087,53],[61,8136,36],[60,8164,40],[59,8194,40],[58,8229,41],[57,8257,46],[56,8295,40],[55,8326,40],[54,8361,27],[53,8384,25],[52,8405,28],[51,8426,24],[50,8445,23],[49,8463,19],[48,8478,19],[47,8489,20],[46,8505,17],[45,8519,20]]},"pherc1451":{"m":4.39236,"w":6589,"f":[[0,4096],[4096,2493]],"t":[[89,3,66],[88,15,70],[87,26,69],[86,39,72],[85,54,72],[84,72,78],[83,73,99],[82,150,100],[81,248,102],[80,347,103],[79,448,103],[78,548,102],[77,648,101],[76,745,101],[75,842,101],[74,940,98],[73,1034,98],[72,1126,93],[71,1215,97],[70,1302,95],[69,1389,92],[68,1475,91],[67,1558,90],[66,1641,89],[65,1722,88],[64,1804,85],[63,1884,83],[62,1961,82],[61,2039,79],[60,2113,79],[59,2188,78],[58,2260,77],[57,2331,76],[56,2402,74],[55,2473,71],[54,2540,71],[53,2607,70],[52,2672,69],[51,2738,67],[50,2801,66],[49,2863,64],[48,2923,63],[47,2981,62],[46,3039,62],[45,3097,59],[44,3153,58],[43,3208,57],[42,3262,56],[41,3315,55],[40,3366,56],[39,3417,53],[38,3466,52],[37,3514,51],[36,3561,50],[35,3607,49],[34,3651,48],[33,3696,46],[32,3738,45],[31,3780,43],[30,3820,43],[29,3859,41],[28,3897,40],[27,3934,39],[26,3970,37],[25,4004,36],[24,4038,35],[23,4070,34],[22,4099,33],[21,4128,33],[20,4157,28],[19,4183,28],[18,4208,25],[17,4230,25],[16,4251,24],[15,4272,24],[14,4292,21],[13,4307,22],[12,4323,20],[11,4338,18],[10,4351,16],[9,4364,18],[8,4373,16]]},"pherc332":{"m":2.49043,"w":3736,"f":[[0,3736]],"t":[[62,3,32],[61,27,36],[60,22,72],[59,91,73],[58,161,73],[57,231,74],[56,303,74],[55,374,73],[54,444,73],[53,513,72],[52,580,70],[51,647,69],[50,711,70],[49,777,68],[48,841,66],[47,904,64],[46,964,62],[45,1023,60],[44,1080,59],[43,1136,58],[42,1190,57],[41,1241,58],[40,1296,55],[39,1347,53],[38,1398,52],[37,1446,52],[36,1495,51],[35,1543,50],[34,1589,49],[33,1635,48],[32,1681,47],[31,1724,45],[30,1766,44],[29,1806,44],[28,1847,42],[27,1885,41],[26,1923,39],[25,1959,38],[24,1994,37],[23,2028,36],[22,2061,35],[21,2093,34],[20,2124,34],[19,2154,32],[18,2182,30],[17,2209,28],[16,2236,28],[15,2261,27],[14,2285,25],[13,2308,24],[12,2329,24],[11,2347,23],[10,2368,20],[9,2385,18],[8,2399,19],[7,2413,19],[6,2428,14],[5,2439,13],[4,2450,12],[3,2459,12],[2,2469,11],[1,2476,12]]},"pherc1667":{"m":1.81376,"w":2721,"f":[[0,2721]],"t":[[42,3,79],[41,17,84],[40,90,76],[39,164,78],[38,237,78],[37,310,81],[36,380,77],[35,449,72],[34,516,71],[33,582,71],[32,647,69],[31,712,68],[30,774,67],[29,835,66],[28,895,64],[27,953,62],[26,1009,62],[25,1065,58],[24,1118,56],[23,1169,55],[22,1217,53],[21,1265,50],[20,1309,51],[19,1354,46],[18,1395,44],[17,1434,43],[16,1470,40],[15,1506,36],[14,1538,35],[13,1568,33],[12,1597,32],[11,1625,29],[10,1650,29],[9,1675,25],[8,1696,27],[7,1715,20],[6,1733,20],[5,1746,24],[4,1765,22],[3,1782,16],[2,1796,15]]}}</script>
+<script>
+/* six strips on one scale: k is the number of screen pixels a metre, everything else follows from it */
+(() => {
+  const $ = id => document.getElementById(id)
+  const lanes = $('lanes'), ruler = $('ruler'), zoom = $('zoom'), root = document.documentElement
+  const S = JSON.parse($('strips').textContent)        // m: metres, w: pixels, f: pieces (left, width), t: turns (number, left, width in mm)
+  const strips = [...document.querySelectorAll('.strip')]
+  const LONG = Math.max(...Object.values(S).map(v => v.m)), MAX = 1500, SMALL = 375
+  let k = 0, left = 0, right = 0, held = false
+
+  const fit = () => (lanes.clientWidth - left - right) / LONG
+  const measure = () => {
+    const s = getComputedStyle(root)
+    left = parseFloat(s.getPropertyValue('--left'))
+    right = parseFloat(s.getPropertyValue('--right'))
+    root.style.setProperty('--view', lanes.clientWidth + 'px')
+  }
+
+  function drawRuler () {
+    const w = lanes.clientWidth, h = ruler.clientHeight, d = window.devicePixelRatio || 1, zero = left - lanes.scrollLeft
+    ruler.width = Math.round(w * d)
+    ruler.height = Math.round(h * d)
+    const c = ruler.getContext('2d')
+    c.scale(d, d)
+    c.font = '12px -apple-system, "Segoe UI", Roboto, sans-serif'
+    const step = [.01, .02, .05, .1, .2, .5, 1, 2, 5].find(v => v * k >= (v < 1 ? 60 : 46)) || 5
+    const parts = [10, 5, 2].find(n => step / n * k >= 5) || 1
+    const px = step / parts * k
+    for (let i = Math.max(0, Math.floor(-zero / px)); i * step / parts <= LONG + right / k && zero + i * px <= w; i++) {
+      const x = Math.round(zero + i * px) + .5, big = i % parts === 0
+      c.strokeStyle = big ? '#ece6da' : '#6f685b'
+      c.beginPath()
+      c.moveTo(x, h)
+      c.lineTo(x, h - (big ? 9 : 5))
+      c.stroke()
+      if (!big) continue
+      const m = +(i / parts * step).toFixed(2), say = m ? m + ' m' : '0', half = m ? c.measureText(say).width / 2 : 0
+      if (x - half < 0 || x + half > w) continue       // a label that is cut would show another number
+      c.fillStyle = '#ece6da'
+      c.textAlign = m ? 'center' : 'left'
+      c.fillText(say, m ? x : x - .5, h - 14)
+    }
+  }
+
+  // the small pictures are there from the start, the sharp pieces come when they are needed and near
+  function load () {
+    const w = lanes.clientWidth
+    if (k * (window.devicePixelRatio || 1) < SMALL * 1.1) return
+    for (const a of strips) {
+      const s = S[a.dataset.k], r = a.getBoundingClientRect()
+      if (r.bottom < -500 || r.top > window.innerHeight + 500) continue
+      s.f.forEach((f, n) => {
+        const x = r.left + f[0] / s.w * r.width
+        if (f.on || x > 2 * w || x + f[1] / s.w * r.width < -w) return
+        f.on = true
+        const i = new Image()
+        i.alt = ''
+        i.draggable = false
+        i.style.left = 100 * f[0] / s.w + '%'
+        i.style.width = 100 * f[1] / s.w + '%'
+        i.src = `strips/${a.dataset.k}-${n + 1}.webp`
+        a.insertBefore(i, a.querySelector('span'))
+      })
+    }
+  }
+
+  let waiting = false
+  const later = () => {
+    if (waiting) return
+    waiting = true
+    requestAnimationFrame(() => { waiting = false; drawRuler(); load() })
+  }
+
+  // zoom so that the place at (cx, cy) on the screen stays where it is
+  function scale (to, cx, cy) {
+    const box = lanes.getBoundingClientRect(), old = k
+    const far = a => { const r = a.getBoundingClientRect(); return Math.max(r.top - cy, cy - r.bottom, 0) }
+    const a = strips.reduce((p, q) => far(q) < far(p) ? q : p), r = a.getBoundingClientRect()
+    const part = Math.min(1, Math.max(0, (cy - r.top) / r.height)), rest = cy - r.top - part * r.height
+    k = Math.min(MAX, Math.max(fit(), to))
+    root.style.setProperty('--k', k + 'px')
+    if (old) {
+      lanes.scrollLeft = (lanes.scrollLeft + cx - box.left - left) / old * k + left - (cx - box.left)
+      const q = a.getBoundingClientRect()
+      window.scrollBy(0, q.top + part * q.height + rest - cy)
+    }
+    zoom.value = 1000 * Math.log(k / fit()) / Math.log(MAX / fit())
+    zoom.setAttribute('aria-valuetext', `1 m is ${Math.round(k)} pixels`)
+    drawRuler()
+    load()
+  }
+  const under = () => document.querySelector('header').getBoundingClientRect().bottom + 1
+
+  zoom.addEventListener('input', () => {
+    const f = fit()
+    scale(f * Math.pow(MAX / f, zoom.value / 1000), lanes.getBoundingClientRect().left + left, under())
+  })
+  $('whole').addEventListener('click', () => {
+    scale(fit(), 0, under())
+    lanes.scrollLeft = 0
+  })
+  lanes.addEventListener('wheel', e => {
+    if (!e.ctrlKey && !e.metaKey) return
+    e.preventDefault()
+    scale(k * Math.exp(-Math.max(-25, Math.min(25, e.deltaY * (e.deltaMode ? 16 : 1))) / 100), e.clientX, e.clientY)
+  }, { passive: false })
+
+  let pinch = null
+  const two = e => [Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2]
+  lanes.addEventListener('touchstart', e => { pinch = e.touches.length === 2 ? { d: two(e)[0], k } : null }, { passive: true })
+  lanes.addEventListener('touchmove', e => {
+    if (!pinch || e.touches.length !== 2) return
+    if (e.cancelable) e.preventDefault()
+    const [d, x, y] = two(e)
+    scale(pinch.k * d / pinch.d, x, y)
+  }, { passive: false })
+  lanes.addEventListener('touchend', () => { pinch = null })
+  if ('ongesturestart' in window && !('ontouchstart' in window)) {      // the trackpad in Safari
+    let from = 0
+    lanes.addEventListener('gesturestart', e => { e.preventDefault(); from = k })
+    lanes.addEventListener('gesturechange', e => { e.preventDefault(); scale(from * e.scale, e.clientX, e.clientY) })
+  }
+
+  // with a mouse the strips can be dragged, a click without a drag opens the strip page
+  let drag = null
+  lanes.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('.who')) drag = { x: e.clientX, y: e.clientY, l: lanes.scrollLeft, t: window.scrollY, on: false }
+  })
+  window.addEventListener('pointermove', e => {
+    if (!drag) return
+    const x = e.clientX - drag.x, y = e.clientY - drag.y
+    if (!drag.on && Math.hypot(x, y) < 5) return
+    drag.on = true
+    lanes.classList.add('drag')
+    lanes.scrollLeft = drag.l - x
+    window.scrollTo(0, drag.t - y)
+  })
+  window.addEventListener('pointerup', () => {
+    if (drag && drag.on) {
+      held = true
+      setTimeout(() => { held = false })
+    }
+    drag = null
+    lanes.classList.remove('drag')
+  })
+  lanes.addEventListener('click', e => {
+    if (!held) return
+    e.preventDefault()
+    e.stopPropagation()
+  }, true)
+
+  // zoomed in, the click opens the strip page on the turn under the pointer
+  for (const a of strips) {
+    const page = a.href, s = S[a.dataset.k]
+    const aim = x => {
+      const mm = (x - a.getBoundingClientRect().left) / k * 1000
+      const t = s.t.filter(v => mm >= v[1] && mm <= v[1] + v[2] && v[2] * k > 24000).sort((p, q) => Math.abs(mm - p[1] - p[2] / 2) - Math.abs(mm - q[1] - q[2] / 2))[0]
+      a.href = t ? `${page}#turn=${t[0]}` : page
+      a.title = t ? `Turn ${t[0]}, a click opens it on the strip page` : 'A click opens the strip page'
+    }
+    a.addEventListener('pointermove', e => aim(e.clientX))
+    a.addEventListener('pointerdown', e => aim(e.clientX))
+    a.addEventListener('pointerleave', () => { a.href = page })
+  }
+
+  lanes.addEventListener('scroll', later, { passive: true })
+  window.addEventListener('scroll', later, { passive: true })
+  window.addEventListener('resize', () => {
+    const whole = k <= fitted * 1.001
+    measure()
+    scale(whole ? 0 : k, left, under())
+    fitted = fit()
+  })
+  measure()
+  scale(0, 0, 0)
+  let fitted = fit()
+})()
+</script>
+</body>
+</html>
