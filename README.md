@@ -4,7 +4,7 @@
 
 **[See all six to the same scale](https://andreashad04.github.io/voluta/)** in your browser.
 
-A voluta is one turn of a rolled papyrus. These six scrolls are still closed. My program counts their turns in the public X-ray scans and lays each one flat. It's not finished. In places a turn jumps to the sheet next to it, and there are holes. So look at the scan before you build on a spot. The ink is what a model sees, not a reading.
+A voluta is one turn of a rolled papyrus. These six scrolls are still closed. My program counts their turns in the public X-ray scans and lays each one flat. It's not finished. In places a turn jumps to the next sheet, and there are holes. Look at the scan before you build on a spot. The ink is what a model sees, not a reading.
 
 |strip page|turns|length in m|area in cm²|papyrus with a turn|faults on cm of line|my estimate|repository|
 |---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ A voluta is one turn of a rolled papyrus. These six scrolls are still closed. My
 |[PHerc. 332](https://andreashad04.github.io/voluta-pherc0332/)|62|2.5|1,594|85%|57 on 252|110 (80 to 240)|[voluta-pherc0332](https://github.com/AndreasHad04/voluta-pherc0332)|
 |[PHerc. 1667](https://andreashad04.github.io/voluta-pherc1667/)|41|1.8|1,027|74%|36 on 168|50, maybe up to 100|[voluta-pherc1667](https://github.com/AndreasHad04/voluta-pherc1667)|
 
-The length has the gaps between torn turns in it. A fault is a place where a turn jumps to another sheet or cuts a fold short. They were counted in random windows, and my estimate adds the missed ones. Paris 4 was checked in another way, so don't compare its faults.
+The length has the gaps between torn turns in it. A fault is a place where a turn jumps to another sheet or cuts a fold short. They were counted in random windows, my estimate adds the missed ones. Paris 4 was checked differently, don't compare it. Its lowest 5 cm are on the wrong sheets, don't use them.
 
 ## More
 
