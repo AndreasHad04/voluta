@@ -1,6 +1,6 @@
 # How these scrolls are made
 
-This page goes with my first passes over PHerc. 139, 332, 842, 1451, 1667, MANB and Paris 4. The numbers of one scroll stand in its own NOTES.md.
+This page goes with PHerc. 139, 332, 842, 1451, 1667, MANB and Paris 4 as far as I unrolled them. The numbers of one scroll stand in its own NOTES.md.
 
 ## From the scan to flat turns
 

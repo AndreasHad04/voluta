@@ -1,15 +1,15 @@
-# VOLUTA: seven closed Herculaneum scrolls I unrolled, a first pass
+# VOLUTA: seven closed Herculaneum scrolls I unrolled
 
 [![The seven strips to the same scale](cover.jpg)](https://andreashad04.github.io/voluta/)
 
 **[See all seven to the same scale](https://andreashad04.github.io/voluta/)** in your browser.
 
-A voluta is one turn of a rolled papyrus. These seven scrolls are still closed. I unrolled them from the public X-ray scans, every turn has a number and lies flat. It's a first pass. In places a turn jumps to the next sheet, and there are holes. Look at the scan before you build on a spot. The ink is what a model sees, not a reading, and on PHerc. MANB I haven't found any yet.
+A voluta is one turn of a rolled papyrus. These seven scrolls are still closed. I unrolled them from the public X-ray scans, every turn has a number and lies flat. It's not finished. In places a turn jumps to the next sheet, and there are holes. Look at the scan before you build on a spot. The ink is what a model sees, not a reading, and on PHerc. MANB I haven't found any yet.
 
 |strip page|turns|length in m|area in cm²|papyrus within 77 µm of a turn (50 µm)|faults on cm of line|my estimate|repository|
 |---|---|---|---|---|---|---|---|
 |[Paris 4](https://andreashad04.github.io/voluta-paris4/)|133|13.1|10,051|88% (73%) above the cut|5 on 23|one every 5 cm (2 to 14)|[voluta-paris4](https://github.com/AndreasHad04/voluta-paris4)|
-|[PHerc. 139](https://andreashad04.github.io/pherc139/)|118|9.6|11,853 (156 with a wrong number)|85% (73%)|28 on 313|55 (30 to 110)|[pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled)|
+|[PHerc. 139](https://andreashad04.github.io/pherc139/)|118|9.4|11,853 (156 with a wrong number)|85% (73%)|28 on 313|55 (30 to 110)|[pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled)|
 |[PHerc. 842](https://andreashad04.github.io/voluta-pherc0842/)|105|8.5|4,907|70% (57%)|47 on 240|75 (50 to 150)|[voluta-pherc0842](https://github.com/AndreasHad04/voluta-pherc0842)|
 |[PHerc. 1451](https://andreashad04.github.io/voluta-pherc1451/)|82|4.4|4,543 (1,983 with a wrong number)|87% (73%)|33 on 285|90 (50 to 230)|[voluta-pherc1451](https://github.com/AndreasHad04/voluta-pherc1451)|
 |[PHerc. MANB](https://andreashad04.github.io/voluta-phercmanb/)|48|3.4|4,557|82 to 83% (63%)|24 on 527|38 (26 to 61)|[voluta-phercmanb](https://github.com/AndreasHad04/voluta-phercmanb)|
