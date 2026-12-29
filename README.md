@@ -11,7 +11,7 @@ A voluta is one turn of a rolled papyrus. These seven scrolls are still closed. 
 |[Paris 4](https://andreashad04.github.io/voluta-paris4/)|133|13.1|10,051|88% (73%) above the cut|5 on 23|one every 5 cm (2 to 14)|[voluta-paris4](https://github.com/AndreasHad04/voluta-paris4)|
 |[PHerc. 139](https://andreashad04.github.io/pherc139/)|118|9.6|11,853 (156 with a wrong number)|85% (73%)|28 on 313|55 (30 to 110)|[pherc139-unrolled](https://github.com/AndreasHad04/pherc139-unrolled)|
 |[PHerc. 842](https://andreashad04.github.io/voluta-pherc0842/)|105|8.5|4,907|70% (57%)|47 on 240|75 (50 to 150)|[voluta-pherc0842](https://github.com/AndreasHad04/voluta-pherc0842)|
-|[PHerc. 1451](https://andreashad04.github.io/voluta-pherc1451/)|82|4.4|4,543 (1,522 with a wrong number)|87% (73%)|33 on 285|90 (50 to 230)|[voluta-pherc1451](https://github.com/AndreasHad04/voluta-pherc1451)|
+|[PHerc. 1451](https://andreashad04.github.io/voluta-pherc1451/)|82|4.4|4,543 (1,983 with a wrong number)|87% (73%)|33 on 285|90 (50 to 230)|[voluta-pherc1451](https://github.com/AndreasHad04/voluta-pherc1451)|
 |[PHerc. MANB](https://andreashad04.github.io/voluta-phercmanb/)|48|3.4|4,557|82 to 83% (63%)|24 on 527|38 (26 to 61)|[voluta-phercmanb](https://github.com/AndreasHad04/voluta-phercmanb)|
 |[PHerc. 332](https://andreashad04.github.io/voluta-pherc0332/)|62|2.5|1,616 (59 with a wrong number)|84 to 85% (71 to 72%)|41 on 292|a good deal higher than 41|[voluta-pherc0332](https://github.com/AndreasHad04/voluta-pherc0332)|
 |[PHerc. 1667](https://andreashad04.github.io/voluta-pherc1667/)|41|1.8|1,023|72 to 75% (56 to 58%)|36 on 168|50, maybe up to 100|[voluta-pherc1667](https://github.com/AndreasHad04/voluta-pherc1667)|
