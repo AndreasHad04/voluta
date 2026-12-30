@@ -4,7 +4,7 @@
 
 **[See all seven to the same scale](https://andreashad04.github.io/voluta/)** in your browser.
 
-A voluta is one turn of a rolled papyrus. These seven scrolls are still closed. I unrolled them from the public X-ray scans, every turn has a number and lies flat. It's not finished. In places a turn jumps to the next sheet, and there are holes. Look at the scan before you build on a spot. The ink comes from models, so a mark can also be a fibre or a crack. On PHerc. MANB I haven't found any yet.
+A voluta is one turn of a rolled papyrus. These seven scrolls are still closed. I unrolled them from the public X-ray scans, every turn has a number and lies flat. In places a turn jumps to the next sheet, and there are holes. Look at the scan before you build on a spot. The ink comes from models, so a mark can also be a fibre or a crack. On PHerc. MANB I haven't found any yet.
 
 |strip page|turns|length in m|area in cm²|papyrus within 77 µm of a turn (50 µm)|faults on cm of line|my estimate|repository|
 |---|---|---|---|---|---|---|---|
