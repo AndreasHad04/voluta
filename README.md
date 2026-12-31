@@ -14,9 +14,9 @@ A voluta is one turn of a rolled papyrus. These seven scrolls are still closed. 
 |[PHerc. 1451](https://andreashad04.github.io/voluta-pherc1451/)|82|4.4|4,543 (1,983 with a wrong number)|87% (73%)|33 on 285|90 (50 to 230)|[voluta-pherc1451](https://github.com/AndreasHad04/voluta-pherc1451)|
 |[PHerc. MANB](https://andreashad04.github.io/voluta-phercmanb/)|48|3.4|4,557|82 to 83% (63%)|24 on 527|38 (26 to 61)|[voluta-phercmanb](https://github.com/AndreasHad04/voluta-phercmanb)|
 |[PHerc. 332](https://andreashad04.github.io/voluta-pherc0332/)|62|2.5|1,616 (694 with a wrong number)|84 to 85% (71 to 72%)|41 on 292|a good deal higher than 41|[voluta-pherc0332](https://github.com/AndreasHad04/voluta-pherc0332)|
-|[PHerc. 1667](https://andreashad04.github.io/voluta-pherc1667/)|41|1.8|1,023|72 to 75% (56 to 58%)|36 on 168|50, maybe up to 100|[voluta-pherc1667](https://github.com/AndreasHad04/voluta-pherc1667)|
+|[PHerc. 1667](https://andreashad04.github.io/voluta-pherc1667/)|41|1.8|1,023, filled 1,102|72 to 75% (56 to 58%), filled 79% (62%)|36 on 168|50, maybe up to 100|[voluta-pherc1667](https://github.com/AndreasHad04/voluta-pherc1667)|
 
-The length has the gaps between torn turns in it. A fault is a place where a turn jumps to another sheet or cuts a fold short. They were counted in random windows, line by line, and my estimate adds the missed ones. On PHerc. MANB the steps that are marked don't count. Paris 4 was checked differently, don't compare it, and it ends above some crushed bands. Parts of three other scrolls have a wrong turn number, the page says which to leave out.
+The length has the gaps between torn turns in it. Filled means the turns of PHerc. 1667 in version 1.1, many of their holes have new ground there, the faults are counted on the turns before that. A fault is a place where a turn jumps to another sheet or cuts a fold short. They were counted in random windows, line by line, and my estimate adds the missed ones. On PHerc. MANB the steps that are marked don't count. Paris 4 was checked differently, don't compare it, and it ends above some crushed bands. Parts of three other scrolls have a wrong turn number, the page says which to leave out.
 
 Where a sheet is crushed, a flat turn can hide a strip of papyrus between two rows. On PHerc. 1667 I opened most of these creases. Take distances from the scan coordinates.
 
