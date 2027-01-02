@@ -1,0 +1,49 @@
+{
+ "vc_pointcollections_json_version": "1",
+ "collections": {
+  "1": {
+   "name": "joint 1, old sheet ends",
+   "color": [
+    1.0,
+    0.15,
+    0.15
+   ],
+   "metadata": {
+    "winding_is_absolute": false
+   },
+   "points": {
+    "1": {
+     "creation_time": 0,
+     "p": [
+      15650.0,
+      14768.0,
+      39127.0
+     ],
+     "wind_a": null
+    }
+   }
+  },
+  "2": {
+   "name": "joint 1, new sheet begins",
+   "color": [
+    1.0,
+    0.6,
+    0.6
+   ],
+   "metadata": {
+    "winding_is_absolute": false
+   },
+   "points": {
+    "2": {
+     "creation_time": 0,
+     "p": [
+      11709.0,
+      13159.0,
+      39329.0
+     ],
+     "wind_a": null
+    }
+   }
+  }
+ }
+}

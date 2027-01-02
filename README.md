@@ -23,6 +23,7 @@ Where a sheet is crushed, a flat turn can hide a strip of papyrus between two ro
 ## More
 
 - [METHOD.md](METHOD.md) says how it's made.
+- [glue_joints](glue_joints) has 61 places where the sheets of five of these scrolls are glued, pairs of points to test a winding net, and a program that checks whether your turn numbers hold from bottom to top.
 - What stays: the turn numbers and the file names.
 - A click on a strip page gives the turn and the coordinates in the scan.
 
